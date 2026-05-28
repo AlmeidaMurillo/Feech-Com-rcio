@@ -1,0 +1,51 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--text-strong);
+}
+
+.mark {
+  width: var(--logo-mark-width, 42px);
+  height: var(--logo-mark-height, 42px);
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+.markShell {
+  fill: var(--logo-mark-fill);
+  stroke: var(--logo-mark-stroke);
+  stroke-width: 1.5;
+  filter: var(--logo-mark-shadow);
+}
+
+.markF {
+  fill: var(--logo-mark-text);
+}
+
+.wordmark {
+  display: var(--logo-wordmark-display, inline-flex);
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.02;
+}
+
+.wordmark strong,
+.wordmark span {
+  display: inline-block;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.wordmark strong {
+  color: var(--logo-wordmark-text);
+  font-size: var(--logo-title-size, 1.2rem);
+  font-weight: 950;
+}
+
+.wordmark span {
+  color: var(--text-muted);
+  font-size: var(--logo-subtitle-size, 0.76rem);
+  font-weight: 780;
+}

@@ -1,0 +1,668 @@
+.page {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  overflow: hidden;
+  padding: 28px;
+  background: var(--login-page-bg);
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--login-grid-bg);
+  background-size: 58px 58px;
+  mask-image: var(--login-grid-mask);
+  pointer-events: none;
+}
+
+.brand {
+  position: fixed;
+  top: 24px;
+  left: 26px;
+  z-index: 3;
+  --logo-mark-width: 42px;
+  --logo-mark-height: 42px;
+}
+
+.mesh {
+  position: absolute;
+  width: 760px;
+  height: 280px;
+  pointer-events: none;
+  opacity: 0.52;
+  mask-image: var(--login-mesh-mask);
+}
+
+.mesh::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--login-mesh-bg);
+  clip-path: polygon(0 56%, 16% 44%, 31% 26%, 47% 34%, 62% 52%, 78% 58%, 100% 42%, 100% 66%, 79% 79%, 61% 72%, 46% 54%, 33% 48%, 17% 68%, 0 78%);
+  filter: var(--login-mesh-shadow);
+}
+
+.meshOne {
+  top: 20%;
+  left: -160px;
+  transform: rotate(-8deg);
+}
+
+.meshTwo {
+  right: -170px;
+  bottom: 15%;
+  transform: rotate(15deg) scaleX(1.12);
+}
+
+.meshTwo::before {
+  background: var(--login-mesh-bg-alt);
+}
+
+.shell {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 320px minmax(390px, 500px);
+  width: min(820px, 100%);
+  min-height: 560px;
+  border: 1px solid var(--login-shell-border);
+  border-radius: 8px;
+  background: var(--login-shell-bg);
+  box-shadow: var(--login-shell-shadow);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 24px 30px;
+  background: var(--login-panel-bg-layered);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 18px 20px;
+  border: 1px solid var(--login-panel-border);
+  border-radius: 8px;
+}
+
+.marketStack {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  width: min(238px, 100%);
+}
+
+.marketCard {
+  display: grid;
+  place-items: center;
+  min-height: clamp(104px, 15vw, 136px);
+  min-width: 0;
+  border: 1px solid var(--market-card-border);
+  border-radius: 20px;
+  background: var(--market-card-bg);
+  box-shadow: var(--market-card-shadow);
+  padding: 14px;
+}
+
+.marketCard img {
+  display: block;
+  width: min(100%, 210px);
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(72px, 12vw, 116px);
+  object-fit: contain;
+}
+
+.shopeeCard {
+  background: var(--market-shopee-bg);
+  border-color: var(--market-shopee-border);
+}
+
+.shopeeCard img {
+  width: min(94%, 198px);
+  max-height: clamp(78px, 12vw, 122px);
+}
+
+.mercadoCard {
+  min-height: clamp(104px, 15vw, 136px);
+  background: var(--market-mercado-bg);
+  border-color: var(--market-mercado-border);
+  transform: none;
+}
+
+.mercadoCard img {
+  width: min(100%, 218px);
+  max-height: clamp(80px, 12vw, 124px);
+}
+
+.amazonCard {
+  background: var(--market-amazon-bg);
+  border-color: var(--market-amazon-border);
+}
+
+.amazonCard img {
+  width: min(100%, 210px);
+  max-height: clamp(72px, 12vw, 112px);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 320px);
+  align-content: center;
+  justify-content: center;
+  justify-items: stretch;
+  gap: 20px;
+  padding: 52px;
+  background: var(--login-card-bg);
+}
+
+.card > * {
+  width: 100%;
+}
+
+.header {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.header span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  border: 1px solid var(--login-eyebrow-border);
+  border-radius: 999px;
+  background: var(--login-eyebrow-bg);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0;
+  padding: 0 12px;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  max-width: 320px;
+  margin: 0;
+  color: var(--text-strong);
+  font-size: clamp(38px, 4.1vw, 46px);
+  font-weight: 950;
+  line-height: 1.02;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.field input {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid var(--login-field-border);
+  border-radius: 8px;
+  background: var(--login-field-bg);
+  color: var(--text-strong);
+  outline: none;
+  padding: 0 14px;
+}
+
+.field input::placeholder {
+  color: var(--login-placeholder);
+}
+
+.field input:focus {
+  border-color: var(--login-field-focus-border);
+  box-shadow: var(--login-focus-shadow);
+}
+
+.passwordField {
+  position: relative;
+}
+
+.passwordField input {
+  padding-right: 48px;
+}
+
+.eyeButton {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--login-icon-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.eyeButton:hover {
+  background: var(--login-eye-hover-bg);
+  color: var(--text-strong);
+}
+
+.eyeButton svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  margin-top: 0;
+  border: 1px solid var(--login-button-border);
+  border-radius: 8px;
+  background: var(--login-button-bg);
+  color: var(--login-button-text);
+  cursor: pointer;
+  font-weight: 950;
+  box-shadow: var(--login-button-shadow);
+}
+
+.button:hover {
+  filter: brightness(1.08);
+}
+
+.error {
+  margin: 0;
+  border: 1px solid var(--danger-line);
+  border-radius: 8px;
+  background: var(--danger-surface);
+  color: var(--danger-soft);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 10px 12px;
+}
+
+@media (max-width: 760px) {
+  .brand {
+    top: 18px;
+    left: 18px;
+    --logo-title-size: 1rem;
+    --logo-subtitle-size: 0.66rem;
+  }
+
+  .shell {
+    grid-template-columns: 1fr;
+    width: min(420px, 100%);
+    min-height: auto;
+  }
+
+  .panel {
+    display: grid;
+    min-height: auto;
+    padding: 18px;
+    background: var(--login-panel-bg-mobile);
+  }
+
+  .panel::before {
+    inset: 10px;
+  }
+
+  .marketStack {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    width: 100%;
+  }
+
+  .marketCard,
+  .mercadoCard {
+    min-height: 74px;
+    border-radius: 14px;
+    padding: 7px;
+  }
+
+  .marketCard img,
+  .shopeeCard img,
+  .mercadoCard img,
+  .amazonCard img {
+    width: min(100%, 96px);
+    max-height: 52px;
+  }
+
+  .card {
+    min-height: 430px;
+    grid-template-columns: minmax(0, 100%);
+    padding: 34px 26px;
+  }
+}
+
+@media (max-width: 360px) {
+  .page {
+    padding: 16px 12px;
+  }
+
+  .brand {
+    top: 12px;
+    left: 12px;
+    --logo-mark-width: 34px;
+    --logo-mark-height: 34px;
+    --logo-title-size: 0.92rem;
+    --logo-subtitle-size: 0.6rem;
+  }
+
+  .shell {
+    width: 100%;
+    border-radius: 7px;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  .panel::before {
+    inset: 7px;
+  }
+
+  .marketStack {
+    gap: 6px;
+  }
+
+  .marketCard,
+  .mercadoCard {
+    min-height: 62px;
+    border-radius: 10px;
+    padding: 5px;
+  }
+
+  .marketCard img,
+  .shopeeCard img,
+  .mercadoCard img,
+  .amazonCard img {
+    width: min(100%, 76px);
+    max-height: 42px;
+  }
+
+  .card {
+    min-height: 390px;
+    gap: 16px;
+    padding: 28px 18px;
+  }
+
+  .header {
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .header span {
+    min-height: 24px;
+    font-size: 10px;
+    padding: 0 10px;
+  }
+
+  .header h1 {
+    font-size: clamp(30px, 13vw, 36px);
+  }
+
+  .field {
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  .field input {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .button {
+    min-height: 46px;
+  }
+
+  .eyeButton {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 300px) {
+  .page {
+    padding: 12px 9px;
+  }
+
+  .brand {
+    top: 9px;
+    left: 9px;
+    --logo-mark-width: 31px;
+    --logo-mark-height: 31px;
+    --logo-title-size: 0.84rem;
+    --logo-subtitle-size: 0.56rem;
+  }
+
+  .panel {
+    padding: 10px;
+  }
+
+  .marketStack {
+    gap: 5px;
+  }
+
+  .marketCard,
+  .mercadoCard {
+    min-height: 54px;
+    padding: 4px;
+  }
+
+  .marketCard img,
+  .shopeeCard img,
+  .mercadoCard img,
+  .amazonCard img {
+    width: min(100%, 66px);
+    max-height: 36px;
+  }
+
+  .card {
+    min-height: 360px;
+    gap: 14px;
+    padding: 24px 14px;
+  }
+
+  .header h1 {
+    font-size: clamp(27px, 13vw, 32px);
+  }
+}
+
+@media (max-width: 260px) {
+  .page {
+    padding: 10px 8px;
+  }
+
+  .brand {
+    --logo-mark-width: 28px;
+    --logo-mark-height: 28px;
+    --logo-title-size: 0.78rem;
+    --logo-subtitle-size: 0.52rem;
+  }
+
+  .marketCard,
+  .mercadoCard {
+    min-height: 48px;
+    border-radius: 8px;
+  }
+
+  .marketCard img,
+  .shopeeCard img,
+  .mercadoCard img,
+  .amazonCard img {
+    width: min(100%, 58px);
+    max-height: 32px;
+  }
+
+  .card {
+    padding: 22px 12px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .field input,
+  .button {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 240px) {
+  .page {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 6px;
+  }
+
+  .brand {
+    top: 8px;
+    left: 8px;
+    --logo-mark-width: 26px;
+    --logo-mark-height: 26px;
+    --logo-title-size: 0.74rem;
+    --logo-subtitle-size: 0.5rem;
+  }
+
+  .shell {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .panel {
+    padding: 8px;
+  }
+
+  .marketStack {
+    gap: 4px;
+  }
+
+  .marketCard,
+  .mercadoCard {
+    min-height: 46px;
+    padding: 4px;
+  }
+
+  .marketCard img,
+  .shopeeCard img,
+  .mercadoCard img,
+  .amazonCard img {
+    width: min(100%, 54px);
+    max-height: 30px;
+  }
+
+  .card {
+    min-height: 340px;
+    padding: 20px 10px;
+  }
+}
+
+@media (max-width: 220px) {
+  .page {
+    padding: 6px 5px;
+  }
+
+  .brand {
+    top: 6px;
+    left: 6px;
+    --logo-mark-width: 24px;
+    --logo-mark-height: 24px;
+    --logo-title-size: 0.68rem;
+    --logo-subtitle-size: 0.46rem;
+  }
+
+  .panel {
+    padding: 6px;
+  }
+
+  .panel::before {
+    inset: 5px;
+  }
+
+  .marketStack {
+    gap: 3px;
+  }
+
+  .marketCard,
+  .mercadoCard {
+    min-height: 42px;
+    border-radius: 7px;
+    padding: 3px;
+  }
+
+  .marketCard img,
+  .shopeeCard img,
+  .mercadoCard img,
+  .amazonCard img {
+    width: min(100%, 46px);
+    max-height: 27px;
+  }
+
+  .card {
+    min-height: 320px;
+    gap: 12px;
+    padding: 18px 9px;
+  }
+
+  .header {
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .header span {
+    min-height: 22px;
+    font-size: 9px;
+    padding: 0 8px;
+  }
+
+  .header h1 {
+    font-size: 23px;
+  }
+
+  .field {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .field input {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .passwordField input {
+    padding-right: 38px;
+  }
+
+  .eyeButton {
+    right: 5px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .button {
+    min-height: 40px;
+    font-size: 13px;
+  }
+}

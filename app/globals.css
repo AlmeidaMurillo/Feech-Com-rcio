@@ -1,0 +1,200 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+:root {
+  color-scheme: dark;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+
+  --bg: #0b151e;
+  --bg-primary: #0b151e;
+  --surface: #101b24;
+  --surface-2: #16232d;
+  --surface-3: #1d2b36;
+
+  --text: #f8fafc;
+  --text-color: #f8fafc;
+  --text-strong: var(--color-white);
+  --text-muted: #b9c6d1;
+  --text-soft: #7f8d99;
+  --muted: #b9c6d1;
+
+  --line: #263541;
+  --line-strong: #3a4a57;
+
+  --primary: #718394;
+  --primary-strong: #9fb2c2;
+  --primary-soft: #cbd7e2;
+  --primary-rgb: 113, 131, 148;
+  --primary-tint: rgba(var(--primary-rgb), 0.08);
+  --primary-muted: rgba(var(--primary-rgb), 0.12);
+  --primary-panel: rgba(var(--primary-rgb), 0.18);
+  --primary-line: rgba(var(--primary-rgb), 0.34);
+  --primary-line-strong: rgba(var(--primary-rgb), 0.48);
+  --primary-selection: rgba(var(--primary-rgb), 0.28);
+  --primary-scrollbar-soft: rgba(var(--primary-rgb), 0.26);
+  --primary-scrollbar: rgba(var(--primary-rgb), 0.5);
+
+  --accent: #d8e4ef;
+  --accent-contrast: #071018;
+  --danger: #fb7185;
+  --danger-rgb: 251, 113, 133;
+  --danger-soft: #fecdd3;
+  --danger-surface: rgba(var(--danger-rgb), 0.08);
+  --danger-line: rgba(var(--danger-rgb), 0.28);
+
+  --brand-ink: var(--color-white);
+  --brand-forest: #cbd7e2;
+  --brand-teal: #718394;
+  --brand-mist: #16232d;
+
+  --control-bg: #15212b;
+  --control-hover: #1d2b36;
+
+  --white-line: rgba(255, 255, 255, 0.11);
+  --white-line-strong: rgba(255, 255, 255, 0.16);
+  --white-line-soft: rgba(255, 255, 255, 0.1);
+  --white-line-muted: rgba(255, 255, 255, 0.12);
+  --white-glow: rgba(255, 255, 255, 0.08);
+  --surface-glass: rgba(16, 27, 36, 0.88);
+  --surface-elevated: linear-gradient(180deg, rgba(22, 35, 45, 0.94), rgba(11, 21, 30, 0.98));
+  --shadow-soft: 0 26px 80px rgba(0, 0, 0, 0.24);
+  --shadow-strong: 0 34px 100px rgba(0, 0, 0, 0.38);
+
+  --shadow-header: 0 14px 34px rgba(0, 0, 0, 0.18);
+  --shadow-popover: 0 18px 45px rgba(0, 0, 0, 0.38);
+  --shadow-tooltip: 0 12px 28px rgba(8, 17, 24, 0.18);
+  --shadow-mobile-nav: 0 -12px 24px rgba(8, 17, 24, 0.12);
+
+  --active-bg: #152635;
+  --active-border: rgba(var(--primary-rgb), 0.46);
+  --active-text: #eaf2f8;
+  --active-rail: #d8e4ef;
+  --active-icon-bg: #243646;
+
+  --logo-mark-fill: #071018;
+  --logo-mark-stroke: rgba(var(--primary-rgb), 0.42);
+  --logo-mark-shadow: drop-shadow(0 14px 24px rgba(var(--primary-rgb), 0.16));
+  --logo-mark-text: #f8fafc;
+  --logo-wordmark-text: var(--color-white);
+
+  --login-bg: #071018;
+  --login-page-bg: linear-gradient(135deg, rgba(var(--primary-rgb), 0.12), var(--color-transparent) 30%), radial-gradient(circle at 78% 18%, rgba(var(--primary-rgb), 0.14), var(--color-transparent) 24%), var(--login-bg);
+  --login-grid-line: rgba(255, 255, 255, 0.035);
+  --login-grid-bg: linear-gradient(var(--login-grid-line) 1px, var(--color-transparent) 1px), linear-gradient(90deg, var(--login-grid-line) 1px, var(--color-transparent) 1px);
+  --login-grid-mask: radial-gradient(circle at 50% 45%, var(--color-black), var(--color-transparent) 72%);
+  --login-shell-bg: rgba(11, 21, 30, 0.76);
+  --login-shell-border: var(--white-line-soft);
+  --login-shell-shadow: 0 34px 110px rgba(0, 0, 0, 0.58);
+  --login-card-bg: rgba(7, 16, 23, 0.88);
+  --login-panel-bg: rgba(13, 28, 39, 0.92);
+  --login-panel-bg-layered: linear-gradient(145deg, var(--primary-panel), var(--color-transparent) 42%), linear-gradient(315deg, rgba(var(--primary-rgb), 0.16), var(--color-transparent) 36%), var(--login-panel-bg);
+  --login-panel-bg-mobile: linear-gradient(145deg, rgba(var(--primary-rgb), 0.16), var(--color-transparent) 50%), var(--login-panel-bg);
+  --login-panel-border: var(--white-line);
+  --login-eyebrow-bg: var(--primary-tint);
+  --login-eyebrow-border: rgba(var(--primary-rgb), 0.26);
+  --login-field-bg: rgba(255, 255, 255, 0.055);
+  --login-field-border: var(--white-line-muted);
+  --login-field-focus-border: rgba(var(--primary-rgb), 0.56);
+  --login-placeholder: rgba(248, 250, 252, 0.42);
+  --login-icon-muted: rgba(248, 250, 252, 0.7);
+  --login-eye-hover-bg: var(--white-glow);
+  --login-focus-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.12);
+  --login-button-bg: linear-gradient(135deg, #cbd7e2, #718394);
+  --login-button-border: rgba(var(--primary-rgb), 0.58);
+  --login-button-text: var(--accent-contrast);
+  --login-button-shadow: 0 18px 45px rgba(var(--primary-rgb), 0.18);
+  --login-mesh-primary: rgba(113, 131, 148, 0.65);
+  --login-mesh-secondary: rgba(59, 130, 246, 0.28);
+  --login-mesh-warm: rgba(203, 215, 226, 0.38);
+  --login-mesh-mask: linear-gradient(90deg, var(--color-transparent), var(--color-black) 18%, var(--color-black) 82%, var(--color-transparent));
+  --login-mesh-bg: repeating-linear-gradient(94deg, var(--login-mesh-primary) 0 1px, var(--color-transparent) 1px 7px), repeating-linear-gradient(82deg, var(--login-mesh-secondary) 0 1px, var(--color-transparent) 1px 11px);
+  --login-mesh-bg-alt: repeating-linear-gradient(96deg, var(--login-mesh-warm) 0 1px, var(--color-transparent) 1px 8px), repeating-linear-gradient(82deg, var(--login-mesh-primary) 0 1px, var(--color-transparent) 1px 10px);
+  --login-mesh-shadow: drop-shadow(0 0 18px rgba(var(--primary-rgb), 0.18));
+
+  --market-card-border: rgba(255, 255, 255, 0.14);
+  --market-card-shadow: inset 0 1px 0 var(--white-glow), 0 24px 60px rgba(0, 0, 0, 0.28);
+  --market-card-bg: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.78), transparent 42%), linear-gradient(180deg, rgba(239, 248, 245, 0.94), rgba(197, 219, 212, 0.88));
+  --market-shopee-bg: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.72), transparent 42%), linear-gradient(180deg, rgba(255, 237, 231, 0.96), rgba(250, 166, 141, 0.9));
+  --market-shopee-border: rgba(238, 77, 45, 0.28);
+  --market-mercado-bg: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.75), transparent 42%), linear-gradient(180deg, rgba(238, 244, 255, 0.96), rgba(255, 239, 92, 0.9));
+  --market-mercado-border: rgba(52, 91, 166, 0.24);
+  --market-amazon-bg: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.74), transparent 42%), linear-gradient(180deg, rgba(244, 241, 234, 0.96), rgba(213, 205, 187, 0.9));
+  --market-amazon-border: rgba(255, 153, 0, 0.28);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-size: 16px;
+  background: var(--bg-primary);
+}
+
+body {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: var(--bg-primary);
+  color: var(--text-color);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--primary-selection);
+  color: var(--text);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--primary-scrollbar-soft);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-scrollbar);
+  background-clip: padding-box;
+}
