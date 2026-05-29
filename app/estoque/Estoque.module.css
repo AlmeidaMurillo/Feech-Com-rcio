@@ -1,0 +1,33 @@
+.screen {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.header {
+  display: grid;
+  gap: 0.3125rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 0.875rem;
+  background: #101820;
+}
+
+.header span {
+  color: #7f8d98;
+  font-size: 0.64rem;
+  font-weight: 820;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+}
+
+.header p {
+  margin: 0;
+  color: #96a5b0;
+  font-size: 0.78rem;
+}
+

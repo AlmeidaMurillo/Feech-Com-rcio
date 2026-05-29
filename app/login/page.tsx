@@ -30,21 +30,9 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
 
-  function onSubmit(event: FormEvent) {
+  async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    setError("");
-
-    if (!email.trim() || !password.trim()) {
-      setError("Preencha email e senha.");
-      return;
-    }
-
-    const name = email.split("@")[0]?.replace(/[._-]+/g, " ") || "Usuario";
-    localStorage.setItem("token", "feech-local-session");
-    localStorage.setItem("user", JSON.stringify({ id: "local-user", name, email }));
-    localStorage.setItem("company", JSON.stringify({ id: "feech", name: "Feech Comercio", slug: "feech-comercio" }));
     router.push("/dashboard");
   }
 
@@ -83,7 +71,7 @@ export default function LoginPage() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="voce@empresa.com"
-              autoComplete="off"
+              autoComplete="email"
               autoCorrect="off"
               spellCheck={false}
               name="feech-login-email"
@@ -98,7 +86,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder="Sua senha"
-                autoComplete="new-password"
+                autoComplete="current-password"
                 name="feech-login-password"
               />
               <button
@@ -112,8 +100,9 @@ export default function LoginPage() {
             </div>
           </label>
 
-          {error ? <p className={styles.error}>{error}</p> : null}
-          <button className={styles.button} type="submit">Entrar</button>
+          <button className={styles.button} type="submit">
+            Entrar
+          </button>
         </form>
       </section>
     </main>

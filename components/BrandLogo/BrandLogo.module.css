@@ -1,14 +1,14 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
   min-width: 0;
   color: var(--text-strong);
 }
 
 .mark {
-  width: var(--logo-mark-width, 42px);
-  height: var(--logo-mark-height, 42px);
+  width: var(--logo-mark-width, 2.625rem);
+  height: var(--logo-mark-height, 2.625rem);
   flex: 0 0 auto;
   overflow: visible;
 }
@@ -49,3 +49,4 @@
   font-size: var(--logo-subtitle-size, 0.76rem);
   font-weight: 780;
 }
+
